@@ -1,0 +1,115 @@
+{
+  "name": "tu-claude",
+  "displayName": "TU-Claude",
+  "description": "Advanced AI Assistant for .NET developers, powered by Gemma 4:26b and MCP for local system orchestration.",
+  "version": "0.0.1",
+  "publisher": "TechUnited",
+  "license": "MIT",
+  "icon": "media/TU-Claude.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mhanif32/tu-claude.git"
+  },
+  "homepage": "https://github.com/mhanif32/tu-claude/blob/main/README.md",
+  "bugs": {
+    "url": "https://github.com/mhanif32/tu-claude/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:tu-claude.orchestrate",
+    "onCommand:tu-claude.selectProvider"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tu-claude.orchestrate",
+        "title": "TU-Claude: Run Orchestration",
+        "category": "TU-Claude"
+      },
+      {
+        "command": "tu-claude.selectProvider",
+        "title": "TU-Claude: Switch AI Provider",
+        "category": "TU-Claude"
+      }
+    ],
+    "configuration": {
+      "title": "TU-Claude Settings",
+      "properties": {
+        "tuClaude.activeProvider": {
+          "type": "string",
+          "default": "Ollama Local",
+          "description": "Name of the provider to use (must match a name in the Providers list below)."
+        },
+        "tuClaude.providers": {
+          "type": "array",
+          "description": "List of AI Providers (Ollama, Gemini, OpenAI, etc.)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "default": "Ollama Local"
+              },
+              "url": {
+                "type": "string",
+                "default": "http://10.0.0.103:11444/api/generate"
+              },
+              "model": {
+                "type": "string",
+                "default": "gemma4:26b"
+              },
+              "apiKey": {
+                "type": "string",
+                "default": "",
+                "description": "API Key (leave empty for local Ollama)."
+              }
+            }
+          },
+          "default": [
+            {
+              "name": "Ollama Local",
+              "url": "http://10.0.0.103:11444/api/generate",
+              "model": "gemma4:26b",
+              "apiKey": ""
+            }
+          ]
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^2.31.1",
+    "esbuild": "^0.21.5",
+    "eslint": "^8.57.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "axios": "^1.7.2"
+  }
+}
